@@ -48,6 +48,14 @@ breaking changes.
   a bare array, so the result can be `structuredContent` (an object in MCP
   2025-11-25). Read the list from the `jobs` key.
 
+### Changed
+- **`subscriptions/listen` is no longer served.** The gem sends no
+  notifications, so the long-lived SSE stream that MCP 2026-07-28 clients open
+  on this method stayed idle until a proxy's write timeout (e.g. Thruster's
+  30 s) cut it, and the client reconnected in a loop. The method now answers
+  `404` / `-32601`, and `server/discover` no longer advertises `listChanged`.
+  This reverses the 0.2.0 note below.
+
 ## [0.2.0] - 2026-09-02
 
 ### Changed
