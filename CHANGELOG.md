@@ -13,6 +13,15 @@ breaking changes.
   Arguments containing a control character, comma or backslash now return a
   tool error without running anything.
 
+### Fixed
+- **Tools work after a `db.*` call inside Rails transactional tests.** A
+  `role: :reading` connection had no `:writing` pool, so once a `db.*` tool had
+  run, the next pool Rails established mid-test (e.g. for `flipper.*`) raised
+  "The `pool_config` for the :reading role and :default shard was `nil`". The
+  connection now also registers its database under the writing role, which the
+  gem never connects through. Only test suites using transactional fixtures
+  were affected.
+
 ### Added
 - **MCP tool annotations** ([#7](https://github.com/igorkasyanchuk/talk_to_your_app/issues/7)).
   `TalkToYourApp::Tool` has an `annotations` DSL (`read_only_hint:`,
